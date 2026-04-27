@@ -95,7 +95,7 @@ namespace LazyCoder.SceneLoader
         {
             if (_isTransiting)
             {
-                LDebug.Log<SceneLoader>("A scene is transiting, can't execute load scene command!");
+                LzDebug.Log<SceneLoader>("A scene is transiting, can't execute load scene command!");
                 return;
             }
 
@@ -109,7 +109,7 @@ namespace LazyCoder.SceneLoader
         {
             if (_isTransiting)
             {
-                LDebug.Log<SceneLoader>("A scene is transiting, can't execute load scene command!");
+                LzDebug.Log<SceneLoader>("A scene is transiting, can't execute load scene command!");
                 return;
             }
 
