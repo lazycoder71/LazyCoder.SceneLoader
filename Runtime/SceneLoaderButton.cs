@@ -1,5 +1,5 @@
 using LazyCoder.Gui;
-using Sirenix.OdinInspector;
+using Alchemy.Inspector;
 using UnityEngine;
 
 namespace LazyCoder.SceneLoader
@@ -22,14 +22,19 @@ namespace LazyCoder.SceneLoader
 
         [SerializeField] private Behaviour _behaviour;
 
-        [HideIf("@_behaviour == Behaviour.Reload")]
+        [HideIf(nameof(IsReload))]
         [SerializeField] private SceneType _sceneType;
 
-        [HideIf("@_behaviour == Behaviour.Reload || _sceneType == SceneType.String")]
+        [HideIf(nameof(HidesBuildIndex))]
         [SerializeField] private int _sceneBuildIndex;
 
-        [HideIf("@_behaviour == Behaviour.Reload || _sceneType == SceneType.BuildIndex")]
+        [HideIf(nameof(HidesSceneName))]
         [SerializeField] private string _sceneName;
+
+        // Inspector conditions: Alchemy's HideIf takes a member name, not an expression.
+        private bool IsReload => _behaviour == Behaviour.Reload;
+        private bool HidesBuildIndex => IsReload || _sceneType == SceneType.String;
+        private bool HidesSceneName => IsReload || _sceneType == SceneType.BuildIndex;
 
         public override void Button_OnClick()
         {
