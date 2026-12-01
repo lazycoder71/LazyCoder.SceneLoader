@@ -1,7 +1,7 @@
 {
   "name": "lazycoder.unity.sceneloader",
   "displayName": "LazyCoder Scene Loader",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "unity": "6000.4",
   "description": "Scene transition and animation for Unity.",
   "keywords": [
