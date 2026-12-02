@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.SceneManagement;
-using Alchemy.Inspector;
+using LazyCoder.Inspector;
 using UnityEngine.Events;
 using Cysharp.Threading.Tasks;
 using System.Threading;

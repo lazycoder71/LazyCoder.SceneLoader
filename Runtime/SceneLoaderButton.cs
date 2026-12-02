@@ -1,5 +1,5 @@
 using LazyCoder.Gui;
-using Alchemy.Inspector;
+using LazyCoder.Inspector;
 using UnityEngine;
 
 namespace LazyCoder.SceneLoader
@@ -31,7 +31,7 @@ namespace LazyCoder.SceneLoader
         [HideIf(nameof(HidesSceneName))]
         [SerializeField] private string _sceneName;
 
-        // Inspector conditions: Alchemy's HideIf takes a member name, not an expression.
+        // Inspector conditions: HideIf takes a member name, not an expression.
         private bool IsReload => _behaviour == Behaviour.Reload;
         private bool HidesBuildIndex => IsReload || _sceneType == SceneType.String;
         private bool HidesSceneName => IsReload || _sceneType == SceneType.BuildIndex;

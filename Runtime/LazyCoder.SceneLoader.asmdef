@@ -2,7 +2,6 @@
     "name": "LazyCoder.SceneLoader",
     "rootNamespace": "LazyCoder.SceneLoader",
     "references": [
-        "Alchemy",
         "LazyCoder.Core",
         "LazyCoder.Gui",
         "LazyCoder.SO",
