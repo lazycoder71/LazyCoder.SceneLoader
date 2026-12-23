@@ -31,3 +31,23 @@ Requires [LazyCoder.Core](https://github.com/lazycoder71/LazyCoder.Core), which 
 ```
 https://github.com/lazycoder71/LazyCoder.Core.git
 ```
+
+# Usage
+
+Change scene behind the cover (the prefab in `SceneLoaderSos`):
+
+```csharp
+SceneLoaderHelper.Load("Game");
+```
+
+Keep the cover up until the scene is ready, from the new scene's `Awake`. The task starts after the scene's `Start` methods; tasks run together and are dropped after the prefab's `Load Task Timeout`:
+
+```csharp
+SceneLoaderHelper.AddLoadTask(token => UniTask.WaitUntil(() => _isReady, cancellationToken: token));
+```
+
+Wait for something before the new scene wakes up (not for asset loads, Unity queues those behind the scene):
+
+```csharp
+SceneLoaderHelper.Load("Game", token => WaitForRemoteConfigAsync(token));
+```
